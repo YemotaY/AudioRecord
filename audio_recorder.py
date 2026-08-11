@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 
 import os
-import subprocess
+import shutil
 import tempfile
 import threading
+import subprocess
 import tkinter as tk
 from tkinter import filedialog, messagebox
-
 
 class AudioRecorder:
     def __init__(self, root):
@@ -233,7 +233,9 @@ class AudioRecorder:
             return
 
         try:
-            os.replace(self.temp_file, filename)
+            # Fix | ERRNO 18 invalid cross-device link |
+            shutil.copy2(self.temp_file, filename)
+            os.remove(self.temp_file)
 
             self.status.set("Recording saved.")
 
